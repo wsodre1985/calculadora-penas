@@ -1666,3 +1666,153 @@ input[type="date"]#inicio:focus {
 .layout-grid-3 > * {
   min-width: 0;
 }
+
+/* ==========================================================================
+   RECOLHIMENTO DOMICILIAR
+   ========================================================================== */
+
+.recolhimento-row {
+  margin-bottom: 12px;
+}
+
+/* Checkbox customizado (mesma linguagem visual dos radios) */
+.check-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 0.78rem;
+  color: var(--text-main);
+  line-height: 1.35;
+}
+
+.check-label input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.check-custom {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1.5px solid var(--border-color);
+  background-color: var(--bg-input);
+  position: relative;
+  transition: all var(--transition-fast);
+}
+
+.check-label:hover .check-custom {
+  border-color: var(--accent-primary);
+}
+
+.check-label input:checked + .check-custom {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+.check-label input:checked + .check-custom::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 5px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.check-label input:focus-visible + .check-custom {
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+/* Resumo ao vivo dentro de cada período */
+.rec-row-hint {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.rec-row-hint strong {
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.rec-row-hint.is-warn {
+  color: #b45309;
+}
+
+/* Fração residual desprezada (art. 11 do CP) */
+.rec-resto {
+  font-size: 0.75rem;
+  color: #b45309;
+  background-color: rgba(245, 158, 11, 0.14);
+  border-radius: var(--border-radius-sm);
+  padding: 8px 10px;
+  line-height: 1.45;
+}
+
+/* O âmbar claro só tem contraste suficiente sobre as superfícies escuras */
+html[data-theme="dark"] .rec-row-hint.is-warn,
+html[data-theme="dark"] .rec-resto {
+  color: var(--color-orange-text);
+}
+
+html[data-theme="dark"] .rec-resto {
+  background-color: var(--color-orange-bg);
+}
+
+.rec-resto.is-zero {
+  color: var(--text-muted);
+  background-color: transparent;
+  padding: 0;
+}
+
+.rec-redacao {
+  border-top: 1px solid var(--border-color);
+  padding-top: 10px;
+}
+
+.rec-redacao-title {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.rec-redacao p {
+  font-size: 0.78rem;
+  color: var(--text-main);
+  line-height: 1.65;
+  text-align: justify;
+}
+
+#rec-res .period-action-buttons {
+  flex-wrap: wrap;
+}
+
+#rec-res .btn-period-copy {
+  min-width: 118px;
+}
+
+.btn-period-copy.to-rem { background-color: #0891b2; }
+.btn-period-copy.to-copy { background-color: #475569; }
+
+.markdown-style ol {
+  padding-left: 20px;
+  margin-bottom: 12px;
+}
+
+/* Calendário/relógio nativos legíveis no tema escuro */
+html[data-theme="dark"] input[type="date"],
+html[data-theme="dark"] input[type="time"] {
+  color-scheme: dark;
+}

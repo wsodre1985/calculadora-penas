@@ -31,6 +31,14 @@ Calculadora web moderna para cálculo de penas com suporte a frações, dias-mul
 - **Dias Remidos**: Deduz dias trabalhados ou estudados (antes ou depois da fração aplicada).
 - **Interrupção**: Campos diretos para deduzir Anos, Meses e Dias.
 
+### 🏠 Recolhimento Domiciliar (Detração)
+- **Períodos com data e horário**: Data inicial/final e horário inicial/final da medida cautelar. Horários que viram a meia-noite (ex.: 22h → 6h) são lidos automaticamente como o dia seguinte.
+- **Fins de semana integrais**: Checkbox por período para contar sábados e domingos como 24 horas. Sem a marcação, todos os dias seguem o mesmo horário dosado.
+- **Vários períodos**: Botão para lançar manualmente novos períodos (interrupções ou mudanças de horário). As horas de todos os períodos são somadas **antes** da divisão por 24, de modo que apenas uma fração residual é desprezada ao final.
+- **Cálculo**: `horas diárias × dias ÷ 24`, desprezadas as frações inferiores a 24 horas (**art. 11 do CP**). O dia do começo é computado (art. 10 do CP).
+- **Redação fundamentada**: Gera um parágrafo em estilo jurídico com toda a memória de cálculo exposta — datas, horário, dias apurados, jornada diária, total de horas, divisão por 24 e fração desprezada — de modo a permitir o contraditório sobre cada premissa. Ex.: *"Considerando que a parte ré se sujeitou ao recolhimento domiciliar noturno de 01/01/2024 a 28/06/2024, das 22h às 6h, incluídos os sábados e domingos, o que corresponde a 180 (cento e oitenta) dias de cumprimento…"*
+- **Integração**: Aplica o abatimento aos *Dias Remidos* ou à *Interrupção da Pena*, e copia a redação com um clique.
+
 ### 📝 Resultados e Redação
 - **Resultados de Término & Progressão**:
   - Término Previsto (Data exata e Tempo Restante).

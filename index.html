@@ -74,6 +74,16 @@
             <span>Períodos</span>
           </button>
 
+          <button class="menu-item" data-tab="recolhimento-tab">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5 12 3l9 7.5"></path>
+              <path d="M5 9.5V21h14V9.5"></path>
+              <circle cx="12" cy="14.8" r="3.2"></circle>
+              <path d="M12 13.2v1.6l1.1.9"></path>
+            </svg>
+            <span>Recolhimento domiciliar</span>
+          </button>
+
           <button class="menu-item" data-tab="about-tab">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"></circle>
@@ -440,6 +450,72 @@
                 </div>
               </div>
             </div>
+          </div>
+        </section>
+
+        <!-- TAB 2.5: RECOLHIMENTO DOMICILIAR -->
+        <section id="recolhimento-tab" class="tab-pane">
+          <div class="content-header">
+            <div>
+              <h1 class="page-title">Recolhimento Domiciliar</h1>
+              <p class="page-subtitle">Detração do tempo de recolhimento domiciliar: horas diárias × dias ÷ 24, desprezadas as frações (art. 11 do CP).</p>
+            </div>
+            <button class="btn btn-secondary" onclick="limparRecolhimento()">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              Limpar
+            </button>
+          </div>
+
+          <div class="layout-grid" style="align-items: start;">
+
+            <div class="grid-card">
+              <div class="card-header">
+                <h3 class="card-title">Períodos da Medida Cautelar</h3>
+              </div>
+              <div class="card-body gap-y">
+                <!-- Lista de períodos (preenchida dinamicamente) -->
+                <div id="recolhimento-list"></div>
+
+                <button class="btn btn-secondary btn-block" type="button" onclick="addRecolhimento()">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                  Adicionar período
+                </button>
+
+                <button class="btn btn-primary btn-block mt-2" onclick="calcRecolhimento()">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                  </svg>
+                  Calcular abatimento
+                </button>
+
+                <!-- Área de resultado -->
+                <div class="period-result-box" id="rec-res" style="display: none;"></div>
+              </div>
+            </div>
+
+            <div class="grid-card">
+              <div class="card-header">
+                <h3 class="card-title">Como o abatimento é calculado</h3>
+              </div>
+              <div class="card-body markdown-style">
+                <ol>
+                  <li><strong>Horas diárias:</strong> apura-se quantas horas por dia o réu ficou obrigado a permanecer em casa (ex.: das 22h às 6h do dia seguinte = 8 horas).</li>
+                  <li><strong>Multiplicação pelos dias:</strong> multiplicam-se as horas diárias pelo número de dias sob a medida cautelar (ex.: 8h × 180 dias = 1.440 horas).</li>
+                  <li><strong>Conversão em dias:</strong> divide-se o total de horas por 24 (ex.: 1.440 ÷ 24 = 60 dias de abatimento).</li>
+                  <li><strong>Frações desprezadas:</strong> restando menos de 24 horas (ex.: 15 horas), o resíduo é desconsiderado, na forma do <strong>art. 11 do CP</strong>.</li>
+                </ol>
+                <p><strong>Fins de semana:</strong> quando a decisão impõe recolhimento integral aos sábados e domingos, marque a opção dentro do período — esses dias passam a contar 24 horas. Sem a marcação, todos os dias seguem o mesmo horário dosado.</p>
+                <p><strong>Contagem dos dias:</strong> o dia do começo é computado (art. 10 do CP). Assim, de 01/01 a 30/06 tem-se 181 dias de medida.</p>
+                <p><strong>Vários períodos:</strong> use “Adicionar período” para lançar interrupções ou mudanças de horário; as horas de todos os períodos são somadas antes da divisão por 24, de modo que apenas uma fração residual é desprezada ao final.</p>
+              </div>
+            </div>
+
           </div>
         </section>
 
