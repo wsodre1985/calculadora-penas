@@ -310,14 +310,14 @@
                   <div class="form-group flex-1">
                     <label class="input-label">Pena Mínima</label>
                     <div style="display:flex; gap:0.5rem">
-                      <input type="number" id="base-min-a" class="form-control text-center" min="0" value="1" placeholder="Anos" oninput="calcPenaBase()">
+                      <input type="number" id="base-min-a" class="form-control text-center" min="0" value="5" placeholder="Anos" oninput="calcPenaBase()">
                       <input type="number" id="base-min-m" class="form-control text-center" min="0" value="0" placeholder="Meses" oninput="calcPenaBase()">
                     </div>
                   </div>
                   <div class="form-group flex-1">
                     <label class="input-label">Pena Máxima</label>
                     <div style="display:flex; gap:0.5rem">
-                      <input type="number" id="base-max-a" class="form-control text-center" min="0" value="6" placeholder="Anos" oninput="calcPenaBase()">
+                      <input type="number" id="base-max-a" class="form-control text-center" min="0" value="15" placeholder="Anos" oninput="calcPenaBase()">
                       <input type="number" id="base-max-m" class="form-control text-center" min="0" value="0" placeholder="Meses" oninput="calcPenaBase()">
                     </div>
                   </div>
@@ -368,7 +368,7 @@
               <div class="card-body">
                 <div class="circ-highlight">
                   <label for="base-circ" class="input-label color-amber">Circunstâncias Desfavoráveis (0 a 8)</label>
-                  <input type="number" id="base-circ" class="circ-input" min="0" max="8" value="2" oninput="calcPenaBase()">
+                  <input type="number" id="base-circ" class="circ-input" min="0" max="8" value="1" oninput="calcPenaBase()">
                   <span class="circ-hint">Cada circunstância desfavorável do art. 59 do CP eleva a pena-base no menor entre 1/6 da pena mínima e 1/8 do intervalo entre o mínimo e o máximo. O mesmo critério vale para os dias-multa.</span>
                 </div>
               </div>

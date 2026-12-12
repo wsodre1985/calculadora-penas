@@ -1028,13 +1028,13 @@ function calcPenaBase() {
 }
 
 function limparPenaBase() {
-  document.getElementById('base-min-a').value = 1;
+  document.getElementById('base-min-a').value = 5;
   document.getElementById('base-min-m').value = 0;
-  document.getElementById('base-max-a').value = 6;
+  document.getElementById('base-max-a').value = 15;
   document.getElementById('base-max-m').value = 0;
   document.getElementById('base-min-multa').value = 10;
   document.getElementById('base-max-multa').value = 360;
-  document.getElementById('base-circ').value = 2;
+  document.getElementById('base-circ').value = 1;
   calcPenaBase();
   showToast('Campos da Pena-Base resetados', 'info');
 }
