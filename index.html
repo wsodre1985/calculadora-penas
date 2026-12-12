@@ -288,7 +288,7 @@
           <div class="content-header">
             <div>
               <h1 class="page-title">Pena-Base (1ª Fase)</h1>
-              <p class="page-subtitle">Cálculo de 1/8 do intervalo entre pena máxima e mínima (Art. 59 do CP).</p>
+              <p class="page-subtitle">Aumento pelo menor entre 1/6 da pena mínima e 1/8 do intervalo entre a mínima e a máxima (Art. 59 do CP).</p>
             </div>
             <button class="btn btn-secondary" onclick="limparPenaBase()">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
@@ -336,7 +336,7 @@
 
                 <div class="acumulator-toast mt-2" id="base-resumo" style="display: flex;">
                   <div class="acumulator-info">
-                    <span class="acum-value" id="base-val-oitavo" style="font-size:1.1rem;">—</span>
+                    <span class="acum-value" id="base-val-oitavo" style="font-size:0.85rem; white-space:pre-line; line-height:1.5;">—</span>
                     <span class="acum-path" id="base-val-diff">Diferença: —</span>
                   </div>
                 </div>
@@ -369,7 +369,7 @@
                 <div class="circ-highlight">
                   <label for="base-circ" class="input-label color-amber">Circunstâncias Desfavoráveis (0 a 8)</label>
                   <input type="number" id="base-circ" class="circ-input" min="0" max="8" value="2" oninput="calcPenaBase()">
-                  <span class="circ-hint">Cada circunstância desfavorável do art. 59 do CP eleva a pena-base em 1/8 do intervalo entre o mínimo e o máximo.</span>
+                  <span class="circ-hint">Cada circunstância desfavorável do art. 59 do CP eleva a pena-base no menor entre 1/6 da pena mínima e 1/8 do intervalo entre o mínimo e o máximo. O mesmo critério vale para os dias-multa.</span>
                 </div>
               </div>
             </div>

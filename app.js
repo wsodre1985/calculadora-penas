@@ -972,15 +972,27 @@ function calcPenaBase() {
   let textDiff = '';
   let textOitavo = '';
 
+  // Critério de aumento por circunstância desfavorável: o MENOR entre
+  // 1/6 da pena mínima e 1/8 do intervalo entre a mínima e a máxima.
+  // Como a fração nunca excede 1/8 do intervalo, 8 circunstâncias não
+  // ultrapassam a pena máxima.
+  const marca = (aplicada, outra) => aplicada === outra ? ' (iguais)' : ' ✔';
+
   if (diffDias > 0) {
     const amdDiff = toAMD(diffDias);
-    const umOitavoDias = Math.floor(diffDias / 8);
-    const amdOitavo = toAMD(umOitavoDias);
-    
+    const sextoDias = Math.floor(diasMin / 6);
+    const oitavoDias = Math.floor(diffDias / 8);
+    const fracaoDias = Math.min(sextoDias, oitavoDias);
+    const amdSexto = toAMD(sextoDias);
+    const amdOitavo = toAMD(oitavoDias);
+
     textDiff += 'Privativa: ' + fmt(amdDiff.a, amdDiff.m, amdDiff.d);
-    textOitavo += '1/8 = ' + fmt(amdOitavo.a, amdOitavo.m, amdOitavo.d);
-    
-    const aumento = umOitavoDias * validCirc;
+    textOitavo += 'Pena: 1/6 mín = ' + fmt(amdSexto.a, amdSexto.m, amdSexto.d) +
+                  (fracaoDias === sextoDias ? marca(sextoDias, oitavoDias) : '') +
+                  ' · 1/8 int = ' + fmt(amdOitavo.a, amdOitavo.m, amdOitavo.d) +
+                  (fracaoDias === oitavoDias && sextoDias !== oitavoDias ? ' ✔' : '');
+
+    const aumento = fracaoDias * validCirc;
     _baseAMD = toAMD(diasMin + aumento);
     document.getElementById('base-resultado').textContent = fmt(_baseAMD.a, _baseAMD.m, _baseAMD.d);
   } else {
@@ -989,15 +1001,21 @@ function calcPenaBase() {
   }
 
   if (diffMulta > 0) {
-    const umOitavoMulta = diffMulta / 8;
-    
+    const sextoMulta = minMulta / 6;
+    const oitavoMulta = diffMulta / 8;
+    const fracaoMulta = Math.min(sextoMulta, oitavoMulta);
+    const f1 = v => v.toFixed(1).replace('.', ',');
+
     if (textDiff) textDiff += ' | ';
     textDiff += 'Multa: ' + diffMulta + ' dias';
-    
-    if (textOitavo) textOitavo += ' | ';
-    textOitavo += '1/8 M = ' + umOitavoMulta.toFixed(1) + ' dias';
-    
-    const aumentoMulta = Math.round(umOitavoMulta * validCirc);
+
+    if (textOitavo) textOitavo += '\n';
+    textOitavo += 'Multa: 1/6 mín = ' + f1(sextoMulta) +
+                  (fracaoMulta === sextoMulta ? marca(sextoMulta, oitavoMulta) : '') +
+                  ' · 1/8 int = ' + f1(oitavoMulta) +
+                  (fracaoMulta === oitavoMulta && sextoMulta !== oitavoMulta ? ' ✔' : '');
+
+    const aumentoMulta = Math.round(fracaoMulta * validCirc);
     _baseMulta = minMulta + aumentoMulta;
     document.getElementById('base-multa-resultado').textContent = _baseMulta;
   } else {

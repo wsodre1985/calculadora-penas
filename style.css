@@ -1816,3 +1816,16 @@ html[data-theme="dark"] input[type="date"],
 html[data-theme="dark"] input[type="time"] {
   color-scheme: dark;
 }
+
+/* Pena-Base: o resumo mostra 1/6 e 1/8 em duas linhas — altura livre */
+#base-resumo {
+  height: auto;
+  min-height: 44px;
+  padding: 10px 14px;
+}
+
+#base-resumo .acumulator-info {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}

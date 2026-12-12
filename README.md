@@ -4,7 +4,7 @@ Calculadora web moderna para cálculo de penas com suporte a frações, dias-mul
 
 ## 🎯 Novidades da Versão 2.1
 - **Design Moderno e Abas**: Nova interface com menu lateral (Painel LEP) para navegação ágil.
-- **Aba Pena-Base (1ª Fase)**: Cálculo automático de 1/8 do intervalo entre pena mínima e máxima (Art. 59 do CP) e multiplicação por circunstâncias desfavoráveis.
+- **Aba Pena-Base (1ª Fase)**: Cálculo automático da fração de aumento pelo **menor entre 1/6 da pena mínima e 1/8 do intervalo** entre a mínima e a máxima (Art. 59 do CP), multiplicada pelas circunstâncias desfavoráveis. O mesmo critério se aplica aos dias-multa.
 - **Múltiplos Períodos de Prisão**: Agora é possível adicionar vários períodos (Data Inicial → Data Final) e somar todo o tempo de cárcere acumulado.
 - **Modo Escuro / Claro**: Suporte nativo a *Dark Mode* para maior conforto visual.
 - **Teclado Virtual e Acumulador**: Teclado embutido na interface e funções avançadas de acúmulo (+, −, AC, =) diretamente na aba principal.
@@ -106,7 +106,7 @@ A interface utiliza tons sofisticados baseados no tema *Slate/Navy*:
 
 ## 📝 Notas Jurídicas
 - O sistema obedece estritamente às diretrizes de contagem da **Lei de Execução Penal (LEP)** e ao Código Penal Brasileiro.
-- O cálculo da pena base considera as circunstâncias inominadas e estabelece o peso usual de **1/8 do intervalo sancionatório**.
+- O cálculo da pena base considera as circunstâncias inominadas e adota, para cada circunstância desfavorável, o **menor entre 1/6 da pena mínima e 1/8 do intervalo sancionatório** (ex.: pena de 5 a 15 anos → 1/6 da mínima = 10 meses; 1/8 do intervalo = 1 ano e 3 meses; aplica-se 10 meses).
 
 ---
 
